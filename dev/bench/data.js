@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795833263324,
+  "lastUpdate": 1796437965999,
   "repoUrl": "https://github.com/w0wl0lxd/n00n",
   "entries": {
     "Criterion": [
@@ -28473,6 +28473,112 @@ window.BENCHMARK_DATA = {
             "name": "splash_render_200x60",
             "value": 144118,
             "range": "± 3869",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "w0wl0lxd",
+            "username": "w0wl0lxd",
+            "email": "w0wl0lxd@tuta.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "6abfd6eb2abb8e7869bdb49f9883df502cafbed5",
+          "message": "fix(deps): bump url and rusqlite for RUSTSEC-2026-0592 and -0459 (#569)\n\n* fix(deps): bump url to 2.5.9 for RUSTSEC-2026-0592\n\nUrl::origin() recursed on nested blob: URLs without a depth limit, so a\ndeeply nested blob: URL crashed any process calling Url::origin() on\nuntrusted input. url 2.5.9 takes the inner origin only for http, https,\nand file schemes and never recurses.\n\nUpdates the workspace pin and lockfile from 2.5.8 to the patched\nnon-yanked 2.5.9 release, including its required form_urlencoded 1.2.3\nbump. No other dependency changes.\n\nCloses #562\n\n* fix(deps): bump rusqlite to 0.41 for RUSTSEC-2026-0459",
+          "timestamp": "2026-11-25T14:25:10Z",
+          "url": "https://github.com/w0wl0lxd/n00n/commit/6abfd6eb2abb8e7869bdb49f9883df502cafbed5"
+        },
+        "date": 1796437964956,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "fib/jit_mlua_hook",
+            "value": 5191769,
+            "range": "± 212903",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_watchdog",
+            "value": 1278634,
+            "range": "± 134614",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_none",
+            "value": 1295642,
+            "range": "± 31048",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_mlua_hook",
+            "value": 6009050,
+            "range": "± 131970",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_watchdog",
+            "value": 2128283,
+            "range": "± 52686",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_none",
+            "value": 2054816,
+            "range": "± 54155",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_mlua_hook",
+            "value": 513549,
+            "range": "± 13323",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_watchdog",
+            "value": 98376,
+            "range": "± 1553",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_none",
+            "value": 98592,
+            "range": "± 1737",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_mlua_hook",
+            "value": 762903,
+            "range": "± 15434",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_watchdog",
+            "value": 345110,
+            "range": "± 6277",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_none",
+            "value": 332480,
+            "range": "± 3046",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_120x40",
+            "value": 27700,
+            "range": "± 5162",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_200x60",
+            "value": 64638,
+            "range": "± 7174",
             "unit": "ns/iter"
           }
         ]
