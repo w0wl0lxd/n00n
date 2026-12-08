@@ -485,9 +485,10 @@ fn collect_smells(repo: &Path) -> Result<Vec<SmellFinding>, SmellError> {
                 Err(_) => continue,
             },
             Err(source) => {
-                eprintln!(
-                    "warning: unreadable file {}: {source}",
-                    relative_path.display()
+                tracing::warn!(
+                    path = %relative_path.display(),
+                    error = %source,
+                    "skipping unreadable file during smell scan"
                 );
                 continue;
             }

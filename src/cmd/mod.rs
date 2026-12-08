@@ -104,10 +104,10 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             }
         },
         Some(Command::Update { yes, no_color }) => {
-            update::update(yes, no_color).map_err(|e| color_eyre::eyre::eyre!("{e}"))?;
+            update::update(yes, no_color).wrap_err("self-update failed")?;
         }
         Some(Command::Rollback { safety }) => {
-            update::rollback(&safety).map_err(|e| color_eyre::eyre::eyre!("{e}"))?;
+            update::rollback(&safety).wrap_err("rollback failed")?;
         }
         Some(Command::Acp { model, yolo }) => {
             acp::run(

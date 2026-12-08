@@ -928,8 +928,8 @@ fn server_unix(opts: &AgentRunOptions<'_>, agent_id: Option<String>) -> Result<(
             };
 
             smol::spawn(async move {
-                if let Err(e) = handle_connection(stream, context).await {
-                    eprintln!("Connection error: {e}");
+                if let Err(error) = handle_connection(stream, context).await {
+                    tracing::warn!(%error, "agent server connection failed");
                 }
             })
             .detach();

@@ -828,9 +828,9 @@ fn resolve_session(
         let storage = StateDir::resolve().context("resolve state dir")?;
         let session_ref: SessionRef = id
             .parse()
-            .map_err(|e| eyre!("invalid session id {id}: {e}"))?;
+            .wrap_err_with(|| format!("invalid session id {id}"))?;
         let session = StoredSession::load(session_ref.id(), &storage)
-            .map_err(|e| eyre!("load session {id}: {e}"))?;
+            .wrap_err_with(|| format!("load session {id}"))?;
         let resumed = (!cli.session_flags.fork_session).then_some(session_ref);
         (resumed, session.messages, session.transcript)
     } else if cli.session_flags.continue_session {
@@ -841,7 +841,11 @@ fn resolve_session(
                 session.messages,
                 session.transcript,
             ),
-            _ => (None, Vec::new(), Vec::new()),
+            Ok(None) => (None, Vec::new(), Vec::new()),
+            Err(error) => {
+                warn!(%error, "failed to load latest session in sdk mode, starting new");
+                (None, Vec::new(), Vec::new())
+            }
         }
     } else {
         (None, Vec::new(), Vec::new())
@@ -852,7 +856,7 @@ fn resolve_session(
         .as_deref()
         .map(|s| {
             s.parse::<SessionRef>()
-                .map_err(|e| eyre!("invalid session id {s:?}: {e}"))
+                .wrap_err_with(|| format!("invalid session id {s:?}"))
         })
         .transpose()?;
 

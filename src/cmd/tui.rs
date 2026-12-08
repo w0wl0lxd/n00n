@@ -295,9 +295,9 @@ fn resolve_session(
     if let Some(raw) = session_id {
         let id: n00nId = raw
             .parse()
-            .map_err(|e| color_eyre::eyre::eyre!("invalid session id {raw:?}: {e}"))?;
+            .wrap_err_with(|| format!("invalid session id {raw:?}"))?;
         return AppSession::load_with_retention(id, storage, retention_budget, message_tool_ids)
-            .map_err(|e| color_eyre::eyre::eyre!("{e}"));
+            .wrap_err_with(|| format!("load session {raw:?}"));
     }
     if continue_session {
         match AppSession::latest_with_retention(cwd, storage, retention_budget, message_tool_ids) {
