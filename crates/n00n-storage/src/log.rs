@@ -4,8 +4,6 @@ use std::io::{self, Write};
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
-use tracing::warn;
-
 use crate::paths;
 
 const LOG_FILE_NAME: &str = "n00n.log";
@@ -128,10 +126,16 @@ impl RotatingFileWriter {
                 log.set_len(0)?;
             }
         } else if needs_rotate {
-            match fs::remove_file(file_path(&self.dir, last)) {
+            // `rotate()` runs inside `RotatingFileWriter::write`, while the subscriber's
+            // writer mutex is held. Logging through `tracing::warn!` here would re-enter
+            // the writer and deadlock, so rotation diagnostics must go directly to stderr.
+            let oldest = file_path(&self.dir, last);
+            match fs::remove_file(&oldest) {
                 Ok(()) => {}
                 Err(e) if e.kind() == io::ErrorKind::NotFound => {}
-                Err(e) => warn!(error = %e, "log rotate: failed to remove oldest file"),
+                Err(e) => {
+                    eprintln!("n00n: log rotate remove {}: {e}", oldest.display());
+                }
             }
 
             for i in (0..last).rev() {

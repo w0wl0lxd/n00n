@@ -481,6 +481,8 @@ impl Display for ToolInputError {
     }
 }
 
+impl std::error::Error for ToolInputError {}
+
 pub(crate) fn preview(s: &str) -> String {
     let mut out = String::with_capacity(s.len().min(PARAM_PREVIEW_MAX) + 4);
     out.push('"');

@@ -795,10 +795,7 @@ pub fn index(path: &str, no_plugins: bool, no_jit: bool, project_trusted: bool) 
     let entry = reg
         .get("index")
         .ok_or_else(|| color_eyre::eyre::eyre!("index tool not registered"))?;
-    let inv = entry
-        .tool
-        .parse(&input)
-        .map_err(|e| color_eyre::eyre::eyre!("parse index input: {e}"))?;
+    let inv = entry.tool.parse(&input).wrap_err("parse index input")?;
     let ctx = n00n_agent::tools::cli_tool_ctx();
     let result = smol::block_on(async { inv.execute(&ctx).await });
     match result.output {
