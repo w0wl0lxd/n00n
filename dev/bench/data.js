@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796437965999,
+  "lastUpdate": 1796946039126,
   "repoUrl": "https://github.com/w0wl0lxd/n00n",
   "entries": {
     "Criterion": [
@@ -28579,6 +28579,114 @@ window.BENCHMARK_DATA = {
             "name": "splash_render_200x60",
             "value": 64638,
             "range": "± 7174",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "w0wl0lxd@tuta.com",
+            "name": "w0wl0lxd",
+            "username": "w0wl0lxd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8255304f65efb83251f7de4ed36dd85662ad900a",
+          "message": "fix(logging): fix log-rotation deadlock, preserve eyre chains, route library/daemon diagnostics to tracing (#577)\n\n* fix(logging): fix log-rotation deadlock, preserve eyre chains, route library/daemon diagnostics to tracing\n\n- Avoid re-entering `tracing::warn!` from inside `RotatingFileWriter::rotate`\n  (called while `Mutex<RotatingFileWriter>` is locked by the tracing\n  subscriber), which would deadlock if removing the oldest rotated log fails.\n- Replace library `eprintln!` in `n00n-smell::collect_smells` and background\n  daemon `eprintln!` in `src/cmd/agent.rs` with structured `tracing::warn!`.\n- Log `StoredSession::latest` errors in `src/sdk_mode.rs` instead of\n  silently swallowing them in a wildcard arm.\n- Replace error-flattening `.map_err(|e| eyre!(...))` calls in `src/cmd/`\n  and `src/sdk_mode.rs` with `.wrap_err`/`.wrap_err_with` to preserve\n  underlying `Error::source()` chains for `color-eyre` rendering.\n\n* fix(errors): implement std::error::Error for ToolInputError and add changelog fragment\n\n* chore(deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0649/0650/0659",
+          "timestamp": "2026-12-10T23:27:48Z",
+          "tree_id": "f101b4a8d200ed700c8b0ce6e99f70f7091fd112",
+          "url": "https://github.com/w0wl0lxd/n00n/commit/8255304f65efb83251f7de4ed36dd85662ad900a"
+        },
+        "date": 1796946037812,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "fib/jit_mlua_hook",
+            "value": 5249618,
+            "range": "± 237885",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_watchdog",
+            "value": 1255785,
+            "range": "± 48507",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_none",
+            "value": 1228539,
+            "range": "± 26476",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_mlua_hook",
+            "value": 6026441,
+            "range": "± 163372",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_watchdog",
+            "value": 2131556,
+            "range": "± 94558",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_none",
+            "value": 2141759,
+            "range": "± 84512",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_mlua_hook",
+            "value": 526235,
+            "range": "± 10317",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_watchdog",
+            "value": 102489,
+            "range": "± 5240",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_none",
+            "value": 101705,
+            "range": "± 2667",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_mlua_hook",
+            "value": 776634,
+            "range": "± 34857",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_watchdog",
+            "value": 336523,
+            "range": "± 8860",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_none",
+            "value": 334168,
+            "range": "± 8517",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_120x40",
+            "value": 34615,
+            "range": "± 3767",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_200x60",
+            "value": 93634,
+            "range": "± 7752",
             "unit": "ns/iter"
           }
         ]
