@@ -1,7 +1,6 @@
 # Justfile for n00n — https://github.com/casey/just
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
-set windows-shell := ["pwsh.exe", "-NoLogo", "-Command"]
 
 # Show available recipes
 [group('meta')]
