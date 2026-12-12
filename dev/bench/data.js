@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796946039126,
+  "lastUpdate": 1797043073467,
   "repoUrl": "https://github.com/w0wl0lxd/n00n",
   "entries": {
     "Criterion": [
@@ -28687,6 +28687,112 @@ window.BENCHMARK_DATA = {
             "name": "splash_render_200x60",
             "value": 93634,
             "range": "± 7752",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "w0wl0lxd",
+            "username": "w0wl0lxd",
+            "email": "w0wl0lxd@tuta.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "f000e2698f3a97bfc763e700c524779461c107ee",
+          "message": "chore(just): harden, standardize, and expand justfile (#578)\n\n* chore(just): harden, standardize, and expand justfile\n\n* fix(justfile): keep default Windows shell so HOME stays set in CI tests",
+          "timestamp": "2026-12-11T11:59:46Z",
+          "url": "https://github.com/w0wl0lxd/n00n/commit/f000e2698f3a97bfc763e700c524779461c107ee"
+        },
+        "date": 1797043072292,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "fib/jit_mlua_hook",
+            "value": 7365359,
+            "range": "± 140480",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_watchdog",
+            "value": 1517251,
+            "range": "± 24962",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/jit_none",
+            "value": 1508544,
+            "range": "± 19320",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_mlua_hook",
+            "value": 8092357,
+            "range": "± 53456",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_watchdog",
+            "value": 2885604,
+            "range": "± 32937",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fib/interp_none",
+            "value": 2927386,
+            "range": "± 62071",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_mlua_hook",
+            "value": 736812,
+            "range": "± 5277",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_watchdog",
+            "value": 80525,
+            "range": "± 775",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/jit_none",
+            "value": 81531,
+            "range": "± 1366",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_mlua_hook",
+            "value": 1103859,
+            "range": "± 11416",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_watchdog",
+            "value": 457825,
+            "range": "± 4398",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "buffer_rw/interp_none",
+            "value": 456663,
+            "range": "± 4068",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_120x40",
+            "value": 45085,
+            "range": "± 5873",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "splash_render_200x60",
+            "value": 88014,
+            "range": "± 4217",
             "unit": "ns/iter"
           }
         ]
